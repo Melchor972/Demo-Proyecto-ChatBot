@@ -6,9 +6,9 @@ Proyecto de la materia **Programación Orientada a Objetos** · 3 entregas + dem
 
 | Integrante | Rol |
 | --- | --- |
-| Angel Eduardo Morales Ruiz | Scrum Master (líder del proyecto) |
-| Melchor Emmanuel Ya Pérez | Diseño UI/UX y organización |
-| Fernando Gael Ramos Barabato | Desarrollo backend (entregas 1 a 3; salio del proyecto) |
+| Angel Eduardo Morales Ruiz 40%| Scrum Master (líder del proyecto) |
+| Melchor Emmanuel Ya Pérez 55%| Diseño UI/UX y organización |
+| Fernando Gael Ramos Barabato 5%| Desarrollo backend (entregas 1 a 3; salio del proyecto) |
 
 ---
 
@@ -488,7 +488,7 @@ java -cp out fmatbot.PruebaFinal
 | Diseño de la interfaz y de Mati | Equipo (Melchor) |
 | Información oficial de constancias y su revisión | Equipo |
 | Decisiones de arquitectura y alcance | Equipo |
-| Programación de partes de la demo (conexión con Gemini, buscador por secciones, página del portal) | IA (Claude), siguiendo nuestro diseño |
+| Programación de partes de la demo (conexión con Gemini, buscador por secciones, página del portal) | IA , siguiendo nuestro diseño |
 | Pruebas, detección de errores y correcciones | Equipo, con apoyo de la IA para aplicar los cambios |
 | Respuestas de Mati dentro del producto | Gemini, limitado a los documentos oficiales |
 
