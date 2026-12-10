@@ -1,0 +1,24 @@
+Domain tests passed (PruebaDominio)
+HTTP integration tests passed: 6/6 checks (PruebaIntegracion)
+PASS FR09 missing token rejected (401)
+PASS FR09 invalid password rejected (401)
+PASS FR09 valid admin login (200)
+PASS NFR04 tampered JWT rejected (401)
+PASS FR10 save knowledge entry (200)
+PASS FR10 persistence verified after reload
+PASS FR10 list knowledge entries (200)
+PASS FR02 lexical retrieval with institutional source URL
+PASS NFR01 local response latency < 5s (59 ms)
+PASS FR12 live update without server restart
+PASS NFR06 non-institutional source URL rejected (400)
+PASS FR13 malformed JSON rejected (400)
+PASS FR13 missing required field rejected (400)
+PASS FR10 delete knowledge entry (200)
+PASS FR04 fallback returned after entry deletion
+PASS FR11 create intent entry (200)
+PASS FR03 intent retrieved by keywords
+PASS FR11 delete intent entry (200)
+PASS NFR02 8 concurrent session requests succeeded
+PASS FR01 explicit session close verified
+PASS NFR05 no visitor messages persisted to disk
+Final test suite passed: 21/21 checks (PruebaFinal)

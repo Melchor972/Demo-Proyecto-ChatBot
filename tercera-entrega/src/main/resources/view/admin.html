@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMAT-Bot | Administration</title>
+<style>body{font:16px system-ui;background:#eef2f6;color:#18304d;margin:0}main{max-width:760px;margin:2rem auto;padding:24px;background:white;border-radius:12px}label{display:block;margin:12px 0}input,textarea,select{display:block;width:100%;box-sizing:border-box;padding:9px}button{background:#12345b;color:white;padding:10px;border:0;border-radius:5px;margin:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main>
+<a href="/">Back to chat</a>
+<h1>Knowledge Base Administration</h1>
+<p>Verified public institutional information only. Do not enter personal data. Local environment: do not use institutional passwords.</p>
+<form id="login">
+<label>Username<input id="user" autocomplete="username" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<button>Sign In</button>
+</form>
+<section id="panel" hidden>
+<button id="logout">Sign Out (Local)</button>
+<form id="editor">
+<label>ID (reusing an existing ID updates it)<input name="id" required pattern="[a-zA-Z0-9_-]{1,80}"></label>
+<label>Title<input name="titulo" required></label>
+<label>Type<select name="tipo"><option value="documento">Document (extracted text)</option><option value="intencion">Intent</option></select></label>
+<label>Comma-separated keywords<input name="claves"></label>
+<label>Verified official text<textarea name="texto" required maxlength="20000" rows="6"></textarea></label>
+<label>Institutional HTTPS URL<input name="fuente" type="url" required></label>
+<button>Save / Update</button>
+</form>
+<button id="refresh">Refresh List</button>
+<div id="list"></div>
+</section>
+<p id="status" role="status"></p>
+</main>
+<script>let token='';const $=s=>document.querySelector(s);async function request(path,method,data){const r=await fetch('/api/v1/admin/'+path,{method,headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:data===undefined?undefined:JSON.stringify(data)});const a=await r.json();if(!r.ok)throw Error(a.error||'Error '+r.status);return a}async function run(fn){try{await fn();$('#status').textContent='Operation completed.'}catch(e){$('#status').textContent=e.message}}async function refresh(){let list=await request('knowledge','GET');$('#list').replaceChildren();for(const d of list){let div=document.createElement('div'),p=document.createElement('pre');p.textContent=d.id+' | '+d.titulo+' | '+d.tipo+'\n'+d.fuente;div.append(p);for(const [label,action] of [['Edit',()=>{for(const [k,v] of Object.entries(d))$('#editor').elements[k].value=v}],['Delete',()=>run(async()=>{if(confirm('Delete '+d.id+'?')){await request('knowledge','DELETE',{id:d.id});await refresh()}})]]){let b=document.createElement('button');b.textContent=label;b.onclick=action;div.append(b)}$('#list').append(div)}}$('#login').onsubmit=e=>{e.preventDefault();run(async()=>{try{token=(await request('login','POST',{user:$('#user').value,password:$('#password').value})).token;$('#panel').hidden=false;await refresh()}finally{$('#password').value=''}})};$('#editor').onsubmit=e=>{e.preventDefault();run(async()=>{await request('knowledge','POST',Object.fromEntries(new FormData(e.target)));e.target.reset();await refresh()})};$('#refresh').onclick=()=>run(refresh);$('#logout').onclick=()=>{token='';$('#panel').hidden=true;$('#editor').reset();$('#list').replaceChildren()}</script>
+</body>
+</html>

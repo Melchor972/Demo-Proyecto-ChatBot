@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMAT-Bot · Academic Assistant</title>
+<style>body{font:16px system-ui;background:#eef2f6;color:#18304d;margin:0}main{max-width:680px;margin:4vh auto;padding:24px;background:white;border-radius:12px}h1{color:#12345b}#chat{min-height:180px;white-space:pre-wrap}input{width:100%;box-sizing:border-box;padding:12px}button{padding:10px;margin:8px 8px 0 0;background:#12345b;color:white;border:0;border-radius:5px}small{display:block;color:#52647a}</style>
+</head>
+<body>
+<main>
+<h1>FMAT-Bot</h1>
+<p>Academic Orientation Virtual Assistant (FMAT - UADY)</p>
+<small>Anonymous in-memory conversation. Sessions expire after 30 minutes of inactivity. Do not enter personal data. Local academic prototype.</small>
+<div id="chat" aria-live="polite"></div>
+<form id="form">
+<label for="q">Question</label>
+<input id="q" maxlength="1000" required placeholder="e.g., How do I request an enrollment certificate (constancia)?">
+<button>Send</button>
+<button type="button" id="end">End Session</button>
+</form>
+<p><a href="/admin">Knowledge Base Administration</a></p>
+</main>
+<script>let id;const chat=document.querySelector('#chat'),q=document.querySelector('#q');async function call(path,body=''){let r=await fetch('/api/v1/chat/'+path,{method:'POST',headers:{'X-Session-Id':id||'','Content-Type':'application/json; charset=utf-8'},body});let data=await r.json();if(!r.ok)throw Error(data.error);return data;}document.querySelector('#form').onsubmit=async e=>{e.preventDefault();let b=e.submitter;b.disabled=true;try{if(!id)id=(await call('session')).sessionId;let text=q.value;let a=await call('message',JSON.stringify({question:text}));chat.textContent+='You: '+text+'\nFMAT-Bot: '+a.answer+'\n\n';q.value='';}catch(e){chat.textContent+='Error: '+e.message+'\n';id=null;}finally{b.disabled=false;}};document.querySelector('#end').onclick=async()=>{try{if(id)await call('end');id=null;chat.textContent='Session closed.';}catch(e){chat.textContent='Could not close session; it will expire due to inactivity.';}};addEventListener('pagehide',()=>{if(id)fetch('/api/v1/chat/end',{method:'POST',headers:{'X-Session-Id':id},keepalive:true}).catch(()=>{});});</script>
+</body>
+</html>
