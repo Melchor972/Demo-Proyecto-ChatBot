@@ -1,0 +1,9 @@
+package fmatbot.util;
+import java.util.*;
+public final class Json {
+ private Json(){}
+ public static String quote(String s){StringBuilder b=new StringBuilder("\"");for(char c:s.toCharArray()){switch(c){case '"'->b.append("\\\"");case '\\'->b.append("\\\\");default->{if(c<32)b.append(String.format("\\u%04x",(int)c));else b.append(c);}}}return b.append('"').toString();}
+ public static String object(Map<String,String> m){var j=new StringJoiner(",","{","}");m.forEach((k,v)->j.add(quote(k)+":"+quote(v)));return j.toString();}
+ public static Map<String,String> parse(String s){return new Parser(s).read();}
+ private static final class Parser {final String s;int i;Parser(String s){this.s=s;}void ws(){while(i<s.length()&&Character.isWhitespace(s.charAt(i)))i++;}boolean take(char c){ws();if(i<s.length()&&s.charAt(i)==c){i++;return true;}return false;}void need(char c){if(!take(c))throw new IllegalArgumentException("JSON inválido");}String str(){need('"');var b=new StringBuilder();while(i<s.length()){char c=s.charAt(i++);if(c=='"')return b.toString();if(c<32)throw new IllegalArgumentException();if(c=='\\'){if(i==s.length())throw new IllegalArgumentException();char e=s.charAt(i++);switch(e){case '"','\\','/'->b.append(e);case 'n'->b.append('\n');case 'r'->b.append('\r');case 't'->b.append('\t');case 'b'->b.append('\b');case 'f'->b.append('\f');case 'u'->{if(i+4>s.length())throw new IllegalArgumentException();b.append((char)Integer.parseInt(s.substring(i,i+4),16));i+=4;}default->throw new IllegalArgumentException();}}else b.append(c);}throw new IllegalArgumentException();}Map<String,String> read(){var m=new LinkedHashMap<String,String>();need('{');if(!take('}')){do{String k=str();need(':');if(m.putIfAbsent(k,str())!=null)throw new IllegalArgumentException();}while(take(','));need('}');}ws();if(i!=s.length())throw new IllegalArgumentException();return m;}}
+}

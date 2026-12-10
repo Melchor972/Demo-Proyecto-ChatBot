@@ -1,0 +1,2 @@
+Domain tests passed (PruebaDominio)
+HTTP integration tests passed: 6/6 checks (PruebaIntegracion)

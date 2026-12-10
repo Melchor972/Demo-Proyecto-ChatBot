@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", fontname="Arial"];
+  node [fontname="Arial", fontsize=12];
+  edge [arrowhead=none];
+  visitor [shape=box, label="Visitor"];
+  admin [shape=box, label="Administrator"];
+  system [shape=box, label="System (Timer)"];
+  subgraph cluster_bot {
+    label="FMAT-Bot";
+    style=rounded;
+    node [shape=ellipse];
+    c1 [label="UC01 Query Information"];
+    c2 [label="UC02 End Session"];
+    c3 [label="UC03 Manage Documents"];
+    c4 [label="UC04 Manage Intents"];
+  }
+  visitor -> c1;
+  visitor -> c2;
+  system -> c2;
+  admin -> c3;
+  admin -> c4;
+}
